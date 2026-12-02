@@ -1,0 +1,68 @@
+ion-content {
+  --ion-background-color: #DCA7AC;
+}
+
+ion-content::part(scroll) {
+  display: flex;
+  flex-direction: column;
+}
+
+ion-card-title{
+  color: white;
+}
+
+ion-card-content{
+  // ACACB9- passes WCAG AAA for large text and AA for small text
+  color: #ACACB9;
+}
+
+ion-header{
+    background-color: #D86E8A;
+}
+
+// make the overall time picker smaller
+.time_picker {
+  // shrink the wheel rows and text
+  --wheel-item-height: 18px;
+  --wheel-item-font-size: 1rem;
+  --wheel-fade-background-rgb: var(--ion-card-background, #fff);
+  --background: #975E83; // #222428
+  --color: white;
+
+  width: 300px;
+  max-width: 300px;
+  height: 100px;
+  border-radius: 12px;
+  padding-bottom: 5%;
+  margin-left: 2%;
+  //margin-right: auto;
+  margin-bottom: 5%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// the wheel area
+.time_picker::part(wheel-item) {
+  font-size: 0.95rem;
+  color: var(--ion-text-color);
+}
+
+.time_picker::part(wheel-item active) {
+  font-weight: 600;
+}
+
+.surgeon_input_wrapper{
+    --background: #D86E8A;
+}
+
+.main_title{
+  margin: 1%;
+  color: white;
+  background-color: #D86E8A;
+}
+
+.surgeon_card{
+  background-color: #D86E8A;
+  margin: 3%
+}
