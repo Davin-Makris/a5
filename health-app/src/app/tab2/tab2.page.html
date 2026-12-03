@@ -10,10 +10,26 @@
     <ion-card-header>
       <ion-card-title>Custom Appointment</ion-card-title>
     </ion-card-header>
-    <ion-item class="surgeon_input_wrapper">
-      <ion-input #name_input label="Doctor's Name: " placeholder="Enter the doctor's name here" id="name_input"></ion-input>
-    </ion-item>
-    <ion-datetime presentation="time" class="time_picker" id="appt_time_picker"></ion-datetime>
+
+    <ion-card-content>
+      <ion-item class="surgeon_input_wrapper">
+        <ion-input #name_input label="Doctor's Name: " placeholder="Enter the doctor's name here" id="name_input"></ion-input>
+      </ion-item>
+      <ion-item id="appt_text">
+        Appointment Information
+        <!--<ion-datetime presentation="date-time" class="appt_picker" id="appt_picker"></ion-datetime> -->
+        <ion-datetime-button datetime="datetime" class="time_picker" id="appt_time_button"></ion-datetime-button>
+      </ion-item>
+      <ion-button class="custom_appt_button">Save Appointment</ion-button>
+      
+      <!-- this is the datetime objs that are connected to the buttons-->
+      <ion-modal [keepContentsMounted]="true">
+        <ng-template>
+          <ion-datetime class="time_picker" id="datetime"></ion-datetime>
+        </ng-template>
+      </ion-modal>
+      
+    </ion-card-content>
   </ion-card>
 
 
@@ -23,6 +39,60 @@
     <ion-card-header>
       <ion-card-title>Endometriosis Surgeons</ion-card-title>
     </ion-card-header>
+
+    <ion-select class="state_dropdown" placeholder="Select A State">
+      <ion-select-option value="N/A">Show All</ion-select-option>
+      <ion-select-option value="AL">Alabama</ion-select-option>
+      <ion-select-option value="AK">Alaska</ion-select-option>
+      <ion-select-option value="AZ">Arizona</ion-select-option>
+      <ion-select-option value="AZ">Arkansas</ion-select-option>
+      <ion-select-option value="AZ">California</ion-select-option>
+      <ion-select-option value="AZ">Colorado</ion-select-option>
+      <ion-select-option value="AZ">Connecticut</ion-select-option>
+      <ion-select-option value="AZ">Delaware</ion-select-option>
+      <ion-select-option value="AZ">Florida</ion-select-option>
+      <ion-select-option value="AZ">Georgia</ion-select-option>
+      <ion-select-option value="AZ">Hawaii</ion-select-option>
+      <ion-select-option value="AZ">Idaho</ion-select-option>
+      <ion-select-option value="AZ">Illinois</ion-select-option>
+      <ion-select-option value="AZ">Indiana</ion-select-option>
+      <ion-select-option value="AZ">Iowa</ion-select-option>
+      <ion-select-option value="AZ">Kansas</ion-select-option>
+      <ion-select-option value="AZ">Kentucky</ion-select-option>
+      <ion-select-option value="AZ">Louisiana</ion-select-option>
+      <ion-select-option value="AZ">Maine</ion-select-option>
+      <ion-select-option value="AZ">Maryland</ion-select-option>
+      <ion-select-option value="AZ">Massachusetts</ion-select-option>
+      <ion-select-option value="AZ">Michigan</ion-select-option>
+      <ion-select-option value="AZ">Minnesota</ion-select-option>
+      <ion-select-option value="AZ">Mississippi</ion-select-option>
+      <ion-select-option value="AZ">Missouri</ion-select-option>
+      <ion-select-option value="AZ">Montana</ion-select-option>
+      <ion-select-option value="AZ">Nebraska</ion-select-option>
+      <ion-select-option value="AZ">Nevada</ion-select-option>
+      <ion-select-option value="AZ">New Hampshire</ion-select-option>
+      <ion-select-option value="AZ">New Jersey</ion-select-option>
+      <ion-select-option value="AZ">New Mexico</ion-select-option>
+      <ion-select-option value="AZ">New York</ion-select-option>
+      <ion-select-option value="AZ">North Carolina</ion-select-option>
+      <ion-select-option value="AZ">North Dakota</ion-select-option>
+      <ion-select-option value="AZ">Ohio</ion-select-option>
+      <ion-select-option value="AZ">Oklahoma</ion-select-option>
+      <ion-select-option value="AZ">Oregon</ion-select-option>
+      <ion-select-option value="AZ">Pennsylvania</ion-select-option>
+      <ion-select-option value="AZ">Rhode Island</ion-select-option>
+      <ion-select-option value="AZ">South Carolina</ion-select-option>
+      <ion-select-option value="AZ">South Dakota</ion-select-option>
+      <ion-select-option value="AZ">Tennessee</ion-select-option>
+      <ion-select-option value="AZ">Texas</ion-select-option>
+      <ion-select-option value="AZ">Utah</ion-select-option>
+      <ion-select-option value="AZ">Vermont</ion-select-option>
+      <ion-select-option value="AZ">Virginia</ion-select-option>
+      <ion-select-option value="AZ">Washington</ion-select-option>
+      <ion-select-option value="AZ">West Virginia</ion-select-option>
+      <ion-select-option value="AZ">Wisconsin</ion-select-option>
+      <ion-select-option value="AZ">Wyoming</ion-select-option>
+    </ion-select>
 
     <ion-list class="surgeon_list">
       <!-- for later: bind the name and state to object data-->

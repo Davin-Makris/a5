@@ -1,11 +1,23 @@
-ion-content {
-  --ion-background-color: #DCA7AC;
+// page bg color: #DCA7AC
+// card bg color: #B8516D - white text
+// dark content color: #975E83
+
+ion-card{
+   // overflow-y: auto; // enable vertical scroll
+   border-radius: 16px;
 }
 
+ion-content {
+  --ion-background-color: #D6999F;
+}
+
+/* 
 ion-content::part(scroll) {
   display: flex;
   flex-direction: column;
 }
+*/
+
 
 ion-card-title{
   color: white;
@@ -13,11 +25,36 @@ ion-card-title{
 
 ion-card-content{
   // ACACB9- passes WCAG AAA for large text and AA for small text
-  color: #ACACB9;
+  color: white; // #ACACB9
 }
 
 ion-header{
-    background-color: #D86E8A;
+    background-color: #B8516D;
+}
+
+ion-button.appt_button{
+    align-items: right;
+    justify-content: right;
+    margin-left: 80%;
+    background-color: #0B516F;
+    color: white;
+    --background: #0F6C95;
+    --color: white;
+}
+
+ion-button.custom_appt_button{
+    //align-items: right;
+    //justify-content: right;
+    margin-left: 1%;
+    background-color: #0B516F;
+    color: white;
+    --background: #0F6C95;
+    --color: white;
+}
+
+ion-list.surgeon_list{
+  background-color: #975E83;
+  color: white;
 }
 
 // make the overall time picker smaller
@@ -29,17 +66,20 @@ ion-header{
   --background: #975E83; // #222428
   --color: white;
 
-  width: 300px;
-  max-width: 300px;
-  height: 100px;
+  //background-color: #975E83;
+  color: white;
+  //width: 300px;
+  //max-width: 300px;
+  //height: 180px;
   border-radius: 12px;
-  padding-bottom: 5%;
-  margin-left: 2%;
+  //padding-bottom: 5%;
+  //margin: 2%;
   //margin-right: auto;
-  margin-bottom: 5%;
+  //margin-bottom: 5%;
+  margin-left: 2%;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items: left;
+  justify-content: left;
 }
 
 // the wheel area
@@ -53,16 +93,35 @@ ion-header{
 }
 
 .surgeon_input_wrapper{
-    --background: #D86E8A;
+    --background: #B8516D;
 }
 
 .main_title{
   margin: 1%;
   color: white;
-  background-color: #D86E8A;
+  background-color: #B8516D;
 }
 
 .surgeon_card{
-  background-color: #D86E8A;
+  background-color: #B8516D;
   margin: 3%
 }
+
+.state_dropdown{
+  --color: white;
+  color: white;
+  margin: 1%;   
+}
+
+.list_item{
+  --background: #975E83;
+  --color: white;
+}
+
+#appt_text{
+    --background: #B8516D;
+    background-color: #B8516D;
+    color: white;
+    //margin: 2%;
+}
+
