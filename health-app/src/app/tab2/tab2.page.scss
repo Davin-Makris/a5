@@ -53,8 +53,13 @@ ion-button.custom_appt_button{
 }
 
 ion-list.surgeon_list{
-  background-color: #975E83;
+  background-color: #4E4646;
   color: white;
+}
+
+.list_item{
+  --background: #4E4646;
+  --color: white;
 }
 
 // make the overall time picker smaller
@@ -111,11 +116,6 @@ ion-list.surgeon_list{
   --color: white;
   color: white;
   margin: 1%;   
-}
-
-.list_item{
-  --background: #975E83;
-  --color: white;
 }
 
 #appt_text{

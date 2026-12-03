@@ -1,12 +1,20 @@
 {
   "Items": [
     {
-      "State": "CA",
-      "Doctors": ["Name 1", "Name 2"]
+      "State": "AK",
+      "Doctors": ["Louisa Chatroux"]
     },
     {
-      "State": "FL",
-      "Doctors": ["Name 3", "Name 4", "Name 5"]
+      "State": "AZ",
+      "Doctors": ["Jamal Mourad", "Megan Wasson"]
+    },
+    {
+      "State": "CA",
+      "Doctors": ["Lindsey Grace", "Traci E. Ito"]
+    },
+    {
+      "State": "CO",
+      "Doctors": ["Olga Muldoon"]
     }
   ]
 }

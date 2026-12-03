@@ -1,15 +1,16 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title> Home </ion-title>
-  </ion-toolbar>
+<!-- HOME PAGE-->
+
+<ion-header class="top_header">
+  <ion-title class="main_title">Home</ion-title>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Hello</ion-title>
-    </ion-toolbar>
-  </ion-header>
-
-  <ion-header>HOME PAGE</ion-header>
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Your Calendar</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-datetime presentation="datetime"></ion-datetime>
+    </ion-card-content>
+  </ion-card>
 </ion-content>
