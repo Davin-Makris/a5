@@ -1,0 +1,12 @@
+{
+  "Items": [
+    {
+      "State": "CA",
+      "Doctors": ["Name 1", "Name 2"]
+    },
+    {
+      "State": "FL",
+      "Doctors": ["Name 3", "Name 4", "Name 5"]
+    }
+  ]
+}
