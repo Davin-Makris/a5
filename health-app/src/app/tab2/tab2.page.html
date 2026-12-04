@@ -6,14 +6,19 @@
 
 <ion-content [fullscreen]="true">
   <!-- Card for custom appointments-->
-  <ion-card class="surgeon_card", id="surgeon_appt_card">
+  <ion-card class="surgeon_card" , id="surgeon_appt_card">
     <ion-card-header>
       <ion-card-title>Custom Appointment</ion-card-title>
     </ion-card-header>
 
     <ion-card-content>
       <ion-item class="surgeon_input_wrapper">
-        <ion-input #name_input label="Doctor's Name: " placeholder="Enter the doctor's name here" id="name_input"></ion-input>
+        <ion-input
+          #name_input
+          label="Doctor's Name: "
+          placeholder="Enter the doctor's name here"
+          id="name_input"
+        ></ion-input>
       </ion-item>
       <ion-item id="appt_text">
         Appointment Information
@@ -21,17 +26,15 @@
         <ion-datetime-button datetime="datetime" class="time_picker" id="appt_time_button"></ion-datetime-button>
       </ion-item>
       <ion-button class="custom_appt_button">Save Appointment</ion-button>
-      
+
       <!-- this is the datetime objs that are connected to the buttons-->
       <ion-modal [keepContentsMounted]="true">
         <ng-template>
           <ion-datetime class="time_picker" id="datetime"></ion-datetime>
         </ng-template>
       </ion-modal>
-      
     </ion-card-content>
   </ion-card>
-
 
   <!-- Card for the list of doctors
         Each one has a state - name - save appt button -->
@@ -40,7 +43,12 @@
       <ion-card-title>Endometriosis Surgeons</ion-card-title>
     </ion-card-header>
 
-    <ion-select class="state_dropdown" placeholder="Select A State">
+    <ion-select
+      class="state_dropdown"
+      [value]="selectedState"
+      placeholder="Select A State"
+      (ionChange)="filterByState($event.detail.value)"
+    >
       <ion-select-option value="N/A">Show All</ion-select-option>
       <ion-select-option value="AL">Alabama</ion-select-option>
       <ion-select-option value="AK">Alaska</ion-select-option>
@@ -95,10 +103,15 @@
     </ion-select>
 
     <ion-list class="surgeon_list">
-      <!-- for later: bind the name and state to object data-->
-      <ion-item class="list_item">CA - Name 1 <ion-button class="appt_button">Save Appointment</ion-button></ion-item>
-      <ion-item class="list_item">CA - Name 2 <ion-button class="appt_button">Save Appointment</ion-button></ion-item>
-      <ion-item class="list_item">CA - Name 3 <ion-button class="appt_button">Save Appointment</ion-button></ion-item>
+      @for (doctor of filteredDoctors; track $index) {
+      <ion-item class="list_item">
+        {{ doctor.state }} - {{ doctor.name }}
+
+        <ion-button slot="end" class="appt_button"> Save Appointment </ion-button>
+      </ion-item>
+      } @empty {
+      <ion-item>No surgeons found.</ion-item>
+      }
     </ion-list>
   </ion-card>
 </ion-content>
