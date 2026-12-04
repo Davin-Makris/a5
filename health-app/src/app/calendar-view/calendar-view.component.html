@@ -1,0 +1,108 @@
+<p>calendar-view works!</p>
+<!-- CALENDAR COMPONENT-->
+
+<ion-header>
+  <ion-toolbar>
+    <!-- shift the month backward 1-->
+    <ion-buttons slot="start">
+      <ion-button (click)="shiftMonth(-1)" aria-label="Previous month">‹</ion-button>
+    </ion-buttons>
+
+    <!-- current month-->
+    <ion-title class="ion-text-center">{{ monthLabel }}</ion-title>
+
+    <!-- shift the month forward 1-->
+    <ion-buttons slot="end">
+      <ion-button (click)="shiftMonth(1)" aria-label="Next month">›</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<!-- main grid of the calendar-->
+<ion-content class="ion-padding">
+
+  <!-- Weekday header row: 7 cols, starting on Sun -->
+  <div class="weekdays" aria-hidden="true">
+    @for (label of weekdays; track label) {
+      <span>{{ label }}</span>
+    }
+  </div>
+
+  <!-- month grid, role="grid" tells screen readers this is navigatable  -->
+  <div class="grid" role="grid">
+    <!-- for each day in the 42 days, get:days() in calendar.ts, track the day num, tbh im not sure if we need to-->
+    @for (day of days; track day.day) {
+      <button
+        type="button"
+        class="cell"
+        role="gridcell">
+        <!-- 
+        [class.out]="!day.inMonth"
+        [class.today]="day.isToday"
+        [class.selected]="day.key === selectedDate"
+        [attr.aria-selected]="day.key === selectedDate"
+        [attr.aria-label]="day.key"
+        (click)="selectedDate = day.key"
+        -->
+        <span class="num">{{ day.day }}</span> <!-- show the day's number -->
+      </button>
+    }
+  </div>
+
+<!-- 
+    Add an event for whichever day is selected
+  <ion-card>
+    <ion-card-header>
+      <ion-card-subtitle>Add...</ion-card-subtitle>
+      <ion-card-title>{{ selectedDate }}</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-item>
+        <ion-input
+          label="Title"
+          labelPlacement="stacked"
+          [(ngModel)]="newTitle"
+          (keyup.enter)="addEvent()"
+          placeholder="Dentist appointment">
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-input
+          type="time"
+          label="Time (optional)"
+          labelPlacement="stacked"
+          [(ngModel)]="newTime">
+        </ion-input>
+      </ion-item>
+
+      <ion-button expand="block" class="ion-margin-top" (click)="addEvent()">
+        Add event
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+-->
+
+<!--
+  Event list for the selected day
+  <ion-list>
+    @for (e of eventsFor(selectedDate); track e.id) {
+      <ion-item>
+        <ion-label>
+          <h2>{{ e.title }}</h2>
+          @if (e.time) { <p>{{ e.time }}</p> }
+        </ion-label>
+        <ion-button slot="end" fill="clear" color="danger"
+                    (click)="deleteEvent(e.id)" aria-label="Delete event">
+          <ion-icon name="trash-outline"></ion-icon>
+        </ion-button>
+      </ion-item>
+    } @empty {
+      <ion-item lines="none">
+        <ion-label color="medium">No events on this day.</ion-label>
+      </ion-item>
+    }
+  </ion-list>
+-->
+</ion-content>
