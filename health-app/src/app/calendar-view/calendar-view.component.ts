@@ -163,5 +163,9 @@ export class CalendarViewComponent implements OnInit{
         return toReturn;
     }
 
+    showOnlySymptom(symptom:string): void{
+        //Edit events so that it is only populated by symptom
+    }
+
 }
 
