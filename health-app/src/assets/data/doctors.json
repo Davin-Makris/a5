@@ -15,6 +15,38 @@
     {
       "State": "CO",
       "Doctors": ["Olga Muldoon"]
+    },
+    {
+      "State": "HI",
+      "Doctors": ["Kimberly Kho"]
+    },
+    {
+      "State": "MA",
+      "Doctors": ["Antonio Gargiulo"]
+    },
+    {
+      "State": "NH",
+      "Doctors": ["Antonio Gargiulo"]
+    },
+    {
+      "State": "NY",
+      "Doctors": ["Theodoros Kapetanakis"]
+    },
+    {
+      "State": "PA",
+      "Doctors": ["Jordan Klebanoff"]
+    },
+    {
+      "State": "SC",
+      "Doctors": ["Aaron Parry II"]
+    },
+    {
+      "State": "UT",
+      "Doctors": ["Mark Dassel", "Taylor Jeffery Norton"]
+    },
+    {
+      "State": "VA",
+      "Doctors": ["Paul Tyan"]
     }
   ]
 }
