@@ -1,15 +1,108 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title> Tab 3 </ion-title>
-  </ion-toolbar>
+<!-- SYMPTOMS PAGE-->
+
+<ion-header class="top_header">
+  <ion-title class="main_title"> Symptoms </ion-title>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 3</ion-title>
-    </ion-toolbar>
-  </ion-header>
 
-  <app-explore-container name="Tab 3 page"></app-explore-container>
+    <!-- Card for the common symptoms for quick access -->
+  <ion-card class="surgeon_card" id="surgeon_list_card">
+    <ion-card-header>
+      <ion-card-title>Record your Symptoms</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <!-- PAIN SYMPTOM-->
+      <ion-card class="inner_card">
+        <ion-card-header>
+          <ion-card-title>Pain</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <!-- pain severity-->
+          <ion-item class="symptom_input_wrapper">
+            <ion-input
+              #name_input
+              label="Severity: "
+              placeholder="Enter your pain severity here"
+              id="pain_input"
+            ></ion-input>
+          </ion-item>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- FATIGUE SYMPTOM-->
+      <ion-card class="inner_card">
+        <ion-card-header>
+          <ion-card-title>Fatigue</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <!-- severity-->
+          <ion-item class="symptom_input_wrapper">
+            <ion-input
+              #name_input
+              label="Severity: "
+              placeholder="Enter your fatigue severity here"
+              id="fatigue_input"
+            ></ion-input>
+          </ion-item>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- NAUSEA SYMPTOM-->
+      <ion-card class="inner_card">
+        <ion-card-header>
+          <ion-card-title>Nausea</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <!-- severity-->
+          <ion-item class="symptom_input_wrapper">
+            <ion-input
+              #name_input
+              label="Severity: "
+              placeholder="Enter your nausea severity here"
+              id="nausea_input"
+            ></ion-input>
+          </ion-item>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- brain fog, bleeding-->
+
+    </ion-card-content>
+  </ion-card>
+
+
+  <!-- Card for custom symptoms-->
+  <ion-card class="surgeon_card" , id="surgeon_appt_card">
+    <ion-card-header>
+      <ion-card-title>Custom Symptom</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <!-- custom symptom-->
+      <ion-item class="symptom_input_wrapper">
+        <ion-input
+          #name_input
+          label="Symptom: "
+          placeholder="Enter your symptom here"
+          id="symptom_input"
+        ></ion-input>
+      </ion-item>
+      <ion-item id="appt_text">
+        When did this symptom occur?
+        <!--<ion-datetime presentation="date-time" class="appt_picker" id="appt_picker"></ion-datetime> -->
+        <ion-datetime-button datetime="datetime" class="time_picker" id="symptom_time_button"></ion-datetime-button>
+      </ion-item>
+      <ion-button class="custom_symptom_button">Save Symptom</ion-button>
+
+      <!-- this is the datetime objs that are connected to the buttons-->
+      <ion-modal [keepContentsMounted]="true">
+        <ng-template>
+          <ion-datetime class="time_picker" id="datetime"></ion-datetime>
+        </ng-template>
+      </ion-modal>
+    </ion-card-content>
+  </ion-card>
+
 </ion-content>
