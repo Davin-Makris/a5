@@ -1,16 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-
-@Component({
-  selector: 'app-calendar-view',
-  templateUrl: './calendar-view.component.html',
-  styleUrls: ['./calendar-view.component.scss'],
-  imports: [],
-})
-export class CalendarViewComponent implements OnInit {
-  constructor() {}
-
-  ngOnInit() {}
-}
+import { IonHeader, IonTitle, IonContent, IonCard, IonCardContent, IonCardHeader, IonCardTitle, 
+  IonButton, IonButtons, IonToolbar} from '@ionic/angular';
 
 export interface CalendarBase {
     date: Date;
@@ -30,11 +20,20 @@ export interface Symptom extends CalendarBase{
 
 export type CalendarData = Appointment | Symptom;
 
-export class CalendarView {
+@Component({
+  selector: 'app-calendar-view',
+  templateUrl: './calendar-view.component.html',
+  styleUrls: ['./calendar-view.component.scss'],
+  imports: [IonHeader, IonTitle, IonContent, IonCard, IonCardContent, IonCardHeader, IonCardTitle, 
+    IonButton, IonButtons, IonToolbar],
+})
+export class CalendarViewComponent implements OnInit{
     data:CalendarData[] = [];
     weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     // the current date
     currDate = new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
+
+    ngOnInit() {}
 
     // orders the events from earliest date to the latest date
     // sorts the CalendarData array
