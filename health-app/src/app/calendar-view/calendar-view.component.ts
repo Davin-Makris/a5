@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { IonHeader, IonTitle, IonContent, IonCard, IonCardContent, IonCardHeader, IonCardTitle, 
-  IonButton, IonButtons, IonToolbar} from '@ionic/angular';
+  IonButton, IonButtons, IonToolbar, IonRow, IonCol} from '@ionic/angular';
 
 export interface CalendarBase {
     date: Date;
@@ -25,15 +25,32 @@ export type CalendarData = Appointment | Symptom;
   templateUrl: './calendar-view.component.html',
   styleUrls: ['./calendar-view.component.scss'],
   imports: [IonHeader, IonTitle, IonContent, IonCard, IonCardContent, IonCardHeader, IonCardTitle, 
-    IonButton, IonButtons, IonToolbar],
+    IonButton, IonButtons, IonToolbar, IonCardHeader, IonCardContent, IonCardTitle, IonRow, IonCol],
 })
 export class CalendarViewComponent implements OnInit{
     data:CalendarData[] = [];
-    weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    weekdays: string[] = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    allDays: number[] = [];
+    rows:number[][] = [[]]; // used to create the calendar in html
     // the current date
     currDate = new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
 
-    ngOnInit() {}
+    ngOnInit() {
+      // set the allDays array
+      for (var day of this.days){
+        this.allDays.push(day.date.getDate());
+      }
+
+      // set the rows array
+      let currentRow: number[] = [];
+      for (let i = 0; i < this.allDays.length; i++){
+        if (i%7 == 0 && i!=0){
+          this.rows.push(currentRow);
+          currentRow = []
+        }
+        currentRow.push(this.allDays[i]);
+     }
+    }
 
     // orders the events from earliest date to the latest date
     // sorts the CalendarData array
@@ -136,7 +153,7 @@ export class CalendarViewComponent implements OnInit{
         // make an array starting at the start date until the end of the calendar, regardless of the month
         // this will fill in all 42 days
         // Date objs are mutable so make a new one each time
-        for(var i = 42; i >= 0; i--){
+        for(var i = 0; i < 42; i++){
             const d = new Date(gridStart);
             d.setDate(gridStart.getDate() + i);
             let toAdd: CalendarBase = {date:d, day:d.getDate()};
