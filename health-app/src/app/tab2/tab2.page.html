@@ -107,7 +107,15 @@
       <ion-item class="list_item">
         {{ doctor.state }} - {{ doctor.name }}
 
-        <ion-button slot="end" class="appt_button" (click)="makeAppointment(doctor.name)"> Save Appointment </ion-button>
+        <!-- modal for date popup when the save appt button is clicked-->
+        <ion-modal trigger="save_appt_button_{{$index}}">
+          <ng-template>
+            <ion-datetime class="time_picker" id="datetime" (ionChange)="appointmentDate = $event.detail.value?.toString() ?? ''"></ion-datetime>
+            <ion-button class="appt_button" (click)="makeAppointment(doctor.name)">Save</ion-button>
+          </ng-template>
+        </ion-modal>
+
+        <ion-button slot="end" class="appt_button" id="save_appt_button_{{$index}}"> Save Appointment </ion-button>
       </ion-item>
       } @empty {
       <ion-item>No surgeons found.</ion-item>

@@ -115,4 +115,9 @@ export class Calendar {
     date.setHours(23, 59);
     return { type: 'Symptom', date, category, severity };
   }
+
+  public async clearData(){
+    await this.storage.reset();
+    this.data = [];
+  }
 }

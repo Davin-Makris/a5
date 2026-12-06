@@ -2,13 +2,22 @@
 // card bg color: #B8516D - white text
 // dark content color: #975E83
 
+:root{
+  --page-bg-color : #D6999F;
+  --card-bg-color: #DFD4CE;
+  --heading-text-color: black;
+  --small-text-color: black;
+  --button-bg-color: #B8516D; /* or maybe #0F6C95 */
+}
+
 ion-card{
    // overflow-y: auto; // enable vertical scroll
    border-radius: 16px;
 }
 
 ion-content {
-  --ion-background-color: #D6999F;
+  // var(--var-name, fallback)
+  --ion-background-color: var(--page-bg-color);
 }
 
 /* 
@@ -20,7 +29,7 @@ ion-content::part(scroll) {
 
 
 ion-card-title{
-  color: white;
+  color: var(--heading-text-color);
 }
 
 ion-card-content{
@@ -29,37 +38,37 @@ ion-card-content{
 }
 
 ion-header{
-    background-color: #B8516D;
+    background-color: var(--card-bg-color);
 }
 
 ion-button.appt_button{
     align-items: right;
     justify-content: right;
     margin-left: 80%;
-    background-color: #0B516F;
-    color: white;
-    --background: #0F6C95;
-    --color: white;
+    background-color: var(--button-bg-color);
+    color: var(--small-text-color);
+    --background: var(--button-bg-color);
+    --color: var(--small-text-color);
 }
 
 ion-button.custom_appt_button{
     //align-items: right;
     //justify-content: right;
     margin-left: 1%;
-    background-color: #0B516F;
-    color: white;
-    --background: #0F6C95;
-    --color: white;
+    background-color: var(--button-bg-color);
+    color: var(--small-text-color);
+    --background: var(--button-bg-color);
+    --color: var(--small-text-color);
 }
 
 ion-list.surgeon_list{
   background-color: #4E4646;
-  color: white;
+  color: var(--small-text-color);
 }
 
 .list_item{
   --background: #4E4646;
-  --color: white;
+  --color: var(--small-text-color);
 }
 
 // make the overall time picker smaller
@@ -68,15 +77,15 @@ ion-list.surgeon_list{
   --wheel-item-height: 18px;
   --wheel-item-font-size: 1rem;
   --wheel-fade-background-rgb: var(--ion-card-background, #fff);
-  --background: #975E83; // #222428
-  --color: white;
+  //--background: #975E83; // #222428
+  //--color: white;
 
   //background-color: #975E83;
-  color: white;
+  //color: white;
   //width: 300px;
   //max-width: 300px;
   //height: 180px;
-  border-radius: 12px;
+  //border-radius: 12px;
   //padding-bottom: 5%;
   //margin: 2%;
   //margin-right: auto;
@@ -90,7 +99,7 @@ ion-list.surgeon_list{
 // the wheel area
 .time_picker::part(wheel-item) {
   font-size: 0.95rem;
-  color: var(--ion-text-color);
+  color: var(--small-text-color);
 }
 
 .time_picker::part(wheel-item active) {

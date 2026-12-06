@@ -17,7 +17,6 @@ import {
   IonSelect,
   IonSelectOption,
   IonTitle,
-  IonToolbar,
 } from '@ionic/angular';
 
 import { Calendar } from '../services/calendar'
@@ -34,7 +33,6 @@ interface DoctorData {
   styleUrls: ['tab2.page.scss'],
   imports: [
     IonHeader,
-    IonToolbar,
     IonTitle,
     IonContent,
     IonCard,
