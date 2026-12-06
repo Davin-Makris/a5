@@ -2,12 +2,13 @@
 // card bg color: #B8516D - white text
 // dark content color: #975E83
 
-:root{
+:host{
   --page-bg-color : #D6999F;
   --card-bg-color: #DFD4CE;
   --heading-text-color: black;
   --small-text-color: black;
-  --button-bg-color: #B8516D; /* or maybe #0F6C95 */
+  --button-bg-color:  #B082A1; // #B8516D; /* or maybe #0F6C95 */
+  --dropdown-bg-color: #C7B3A9;
 }
 
 ion-card{
@@ -38,13 +39,13 @@ ion-card-content{
 }
 
 ion-header{
-    background-color: var(--card-bg-color);
+  background-color: var(--card-bg-color);
 }
 
 ion-button.appt_button{
     align-items: right;
     justify-content: right;
-    margin-left: 80%;
+    //margin-left: 80%;
     background-color: var(--button-bg-color);
     color: var(--small-text-color);
     --background: var(--button-bg-color);
@@ -62,12 +63,12 @@ ion-button.custom_appt_button{
 }
 
 ion-list.surgeon_list{
-  background-color: #4E4646;
+  background-color: var(--card-bg-color);
   color: var(--small-text-color);
 }
 
 .list_item{
-  --background: #4E4646;
+  --background: var(--card-bg-color);
   --color: var(--small-text-color);
 }
 
@@ -107,30 +108,35 @@ ion-list.surgeon_list{
 }
 
 .surgeon_input_wrapper{
-    --background: #B8516D;
+    --background: var(--card-bg-color);
 }
 
 .main_title{
   margin: 1%;
-  color: white;
-  background-color: #B8516D;
+  color: var(--heading-text-color);
+  background-color: var(--card-bg-color);
 }
 
 .surgeon_card{
-  background-color: #B8516D;
+  background-color: var(--card-bg-color);
+  color: var(--heading-text-color);
   margin: 3%
 }
 
 .state_dropdown{
-  --color: white;
-  color: white;
+  --color: var(--small-text-color);
+  color: var(--small-text-color);
   margin: 1%;   
 }
 
 #appt_text{
-    --background: #B8516D;
-    background-color: #B8516D;
-    color: white;
+    --background: var(--card-bg-color);
+    background-color: var(--card-bg-color);
+    color: var(--small-text-color);
     //margin: 2%;
+}
+
+#name_input{
+  color: var(--small-text-color);
 }
 

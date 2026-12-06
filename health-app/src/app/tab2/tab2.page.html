@@ -105,7 +105,7 @@
     <ion-list class="surgeon_list">
       @for (doctor of filteredDoctors; track $index) {
       <ion-item class="list_item">
-        {{ doctor.state }} - {{ doctor.name }}
+        <span>{{ doctor.state }} - {{ doctor.name }}</span>
 
         <!-- modal for date popup when the save appt button is clicked-->
         <ion-modal trigger="save_appt_button_{{$index}}">
