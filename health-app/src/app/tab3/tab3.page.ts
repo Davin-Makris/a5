@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { IonHeader, IonTitle, IonContent, IonCard, IonCardContent, IonCardHeader, IonCardTitle, IonItem,
   IonDatetime, IonDatetimeButton, IonButton, IonModal, IonInput
 } from '@ionic/angular';
+import { Calendar } from '../services/calendar';
 
 @Component({
   selector: 'app-tab3',
@@ -12,5 +13,17 @@ import { IonHeader, IonTitle, IonContent, IonCard, IonCardContent, IonCardHeader
   ],
 })
 export class Tab3Page {
-  constructor() {}
+  constructor(private calendar: Calendar) {}
+  symptomDate: string = '';
+
+  async LogSymptom(category: string, severity: number): Promise<void> {
+    if (!category || !this.symptomDate || !severity || severity < 1 || severity > 10) {
+      //error handling here
+      return;
+    }
+    let date = new Date(this.symptomDate);
+
+    await this.calendar.addSymptom(date, category, severity);
+    console.log("Logged Symptom " + category + " with severity " + severity + " on date " + date.getDate());
+  }
 }

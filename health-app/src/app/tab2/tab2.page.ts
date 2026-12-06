@@ -87,6 +87,7 @@ export class Tab2Page implements OnInit {
     const date = new Date(this.appointmentDate);
 
     if (!name || Number.isNaN(date.getTime())) {
+      //error checking goes here
       return;
     }
 

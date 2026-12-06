@@ -5,8 +5,7 @@
 </ion-header>
 
 <ion-content [fullscreen]="true">
-
-    <!-- Card for the common symptoms for quick access -->
+  <!-- Card for the common symptoms for quick access -->
   <ion-card class="surgeon_card" id="surgeon_list_card">
     <ion-card-header>
       <ion-card-title>Record your Symptoms</ion-card-title>
@@ -22,13 +21,18 @@
           <!-- pain severity-->
           <ion-item class="symptom_input_wrapper">
             <ion-input
-              #name_input
+              #painSeverity
+              type="number"
+              min="1"
+              max="10"
               label="Severity: "
               placeholder="Enter your pain severity here"
               id="pain_input"
             ></ion-input>
           </ion-item>
-          <ion-button class="custom_symptom_button">Save Symptom</ion-button>
+          <ion-button class="custom_symptom_button" (click)="LogSymptom('Pain', +(painSeverity.value ?? 0))">
+            Save Symptom
+          </ion-button>
         </ion-card-content>
       </ion-card>
 
@@ -41,13 +45,18 @@
           <!-- severity-->
           <ion-item class="symptom_input_wrapper">
             <ion-input
-              #name_input
+              #fatigueSeverity
+              type="number"
+              min="1"
+              max="10"
               label="Severity: "
               placeholder="Enter your fatigue severity here"
               id="fatigue_input"
             ></ion-input>
           </ion-item>
-          <ion-button class="custom_symptom_button">Save Symptom</ion-button>
+          <ion-button class="custom_symptom_button" (click)="LogSymptom('Fatigue', +(fatigueSeverity.value ?? 0))">
+            Save Symptom
+          </ion-button>
         </ion-card-content>
       </ion-card>
 
@@ -60,21 +69,24 @@
           <!-- severity-->
           <ion-item class="symptom_input_wrapper">
             <ion-input
-              #name_input
+              #nauseaSeverity
+              type="number"
+              min="1"
+              max="10"
               label="Severity: "
               placeholder="Enter your nausea severity here"
               id="nausea_input"
             ></ion-input>
           </ion-item>
-          <ion-button class="custom_symptom_button">Save Symptom</ion-button>
+          <ion-button class="custom_symptom_button" (click)="LogSymptom('Nausea', +(nauseaSeverity.value ?? 0))">
+            Save Symptom
+          </ion-button>
         </ion-card-content>
       </ion-card>
 
       <!-- brain fog, bleeding-->
-
     </ion-card-content>
   </ion-card>
-
 
   <!-- Card for custom symptoms-->
   <ion-card class="surgeon_card" , id="surgeon_appt_card">
@@ -86,10 +98,21 @@
       <!-- custom symptom-->
       <ion-item class="symptom_input_wrapper">
         <ion-input
-          #name_input
+          #customCategory
           label="Symptom: "
           placeholder="Enter your symptom here"
           id="symptom_input"
+        ></ion-input>
+      </ion-item>
+      <ion-item class="symptom_input_wrapper">
+        <ion-input
+          #customSeverity
+          type="number"
+          min="1"
+          max="10"
+          label="Severity: "
+          placeholder="Enter severity from 1 to 10"
+          id="custom_severity_input"
         ></ion-input>
       </ion-item>
       <ion-item id="appt_text">
@@ -97,15 +120,23 @@
         <!--<ion-datetime presentation="date-time" class="appt_picker" id="appt_picker"></ion-datetime> -->
         <ion-datetime-button datetime="datetime" class="time_picker" id="symptom_time_button"></ion-datetime-button>
       </ion-item>
-      <ion-button class="save_symptom_button">Save Symptom</ion-button>
+      <ion-button
+        class="save_symptom_button"
+        (click)="LogSymptom(customCategory.value?.toString() ?? '', +(customSeverity.value ?? 0))"
+      >
+        Save Symptom
+      </ion-button>
 
       <!-- this is the datetime objs that are connected to the buttons-->
       <ion-modal [keepContentsMounted]="true">
         <ng-template>
-          <ion-datetime class="time_picker" id="datetime"></ion-datetime>
+          <ion-datetime
+            class="time_picker"
+            id="datetime"
+            (ionChange)="symptomDate = $event.detail.value?.toString() ?? ''"
+          ></ion-datetime>
         </ng-template>
       </ion-modal>
     </ion-card-content>
   </ion-card>
-
 </ion-content>
