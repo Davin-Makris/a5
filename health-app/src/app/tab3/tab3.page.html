@@ -6,7 +6,7 @@
 
 <ion-content [fullscreen]="true">
   <!-- Card for the common symptoms for quick access -->
-  <ion-card class="surgeon_card" id="surgeon_list_card">
+  <ion-card class="symptom_card" id="common_symptoms_card">
     <ion-card-header>
       <ion-card-title>Record your Symptoms</ion-card-title>
     </ion-card-header>
@@ -27,10 +27,11 @@
               max="10"
               label="Severity: "
               placeholder="Enter your pain severity here"
+              class="symptom_input"
               id="pain_input"
             ></ion-input>
           </ion-item>
-          <ion-button class="custom_symptom_button" (click)="LogSymptom('Pain', +(painSeverity.value ?? 0))">
+          <ion-button class="symptom_button" (click)="LogSymptom('Pain', +(painSeverity.value ?? 0))">
             Save Symptom
           </ion-button>
         </ion-card-content>
@@ -51,10 +52,36 @@
               max="10"
               label="Severity: "
               placeholder="Enter your fatigue severity here"
+              class="symptom_input"
               id="fatigue_input"
             ></ion-input>
           </ion-item>
-          <ion-button class="custom_symptom_button" (click)="LogSymptom('Fatigue', +(fatigueSeverity.value ?? 0))">
+          <ion-button class="symptom_button" (click)="LogSymptom('Fatigue', +(fatigueSeverity.value ?? 0))">
+            Save Symptom
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- BLEEDING SYMPTOM-->
+      <ion-card class="inner_card">
+        <ion-card-header>
+          <ion-card-title>Bleeding</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <!-- severity-->
+          <ion-item class="symptom_input_wrapper">
+            <ion-input
+              #bleedingSeverity
+              type="number"var(--small-text-color)
+              min="1"
+              max="10"
+              label="Severity: "
+              placeholder="Enter your bleeding severity here"
+              class="symptom_input"
+              id="bleeding_input"
+            ></ion-input>
+          </ion-item>
+          <ion-button class="symptom_button" (click)="LogSymptom('Bleeding', +(bleedingSeverity.value ?? 0))">
             Save Symptom
           </ion-button>
         </ion-card-content>
@@ -70,33 +97,33 @@
           <ion-item class="symptom_input_wrapper">
             <ion-input
               #nauseaSeverity
-              type="number"
+              type="number"var(--small-text-color)
               min="1"
               max="10"
               label="Severity: "
               placeholder="Enter your nausea severity here"
+              class="symptom_input"
               id="nausea_input"
             ></ion-input>
           </ion-item>
-          <ion-button class="custom_symptom_button" (click)="LogSymptom('Nausea', +(nauseaSeverity.value ?? 0))">
+          <ion-button class="symptom_button" (click)="LogSymptom('Nausea', +(nauseaSeverity.value ?? 0))">
             Save Symptom
           </ion-button>
         </ion-card-content>
       </ion-card>
 
-      <!-- brain fog, bleeding-->
     </ion-card-content>
   </ion-card>
 
   <!-- Card for custom symptoms-->
-  <ion-card class="surgeon_card" , id="surgeon_appt_card">
+  <ion-card class="symptom_card" , id="custom_symtpoms_card">
     <ion-card-header>
       <ion-card-title>Custom Symptom</ion-card-title>
     </ion-card-header>
 
     <ion-card-content>
       <!-- custom symptom-->
-      <ion-item class="symptom_input_wrapper">
+      <ion-item class="custom_symptom_input_wrapper">
         <ion-input
           #customCategory
           label="Symptom: "
@@ -104,7 +131,7 @@
           id="symptom_input"
         ></ion-input>
       </ion-item>
-      <ion-item class="symptom_input_wrapper">
+      <ion-item class="custom_symptom_input_wrapper">
         <ion-input
           #customSeverity
           type="number"
@@ -121,7 +148,7 @@
         <ion-datetime-button datetime="datetime" class="time_picker" id="symptom_time_button"></ion-datetime-button>
       </ion-item>
       <ion-button
-        class="save_symptom_button"
+        class="symptom_button"
         (click)="LogSymptom(customCategory.value?.toString() ?? '', +(customSeverity.value ?? 0))"
       >
         Save Symptom

@@ -34,8 +34,7 @@ ion-card-title{
 }
 
 ion-card-content{
-  // ACACB9- passes WCAG AAA for large text and AA for small text
-  color: white; // #ACACB9
+  color: var(--small-text-color)
 }
 
 ion-header{
@@ -70,6 +69,11 @@ ion-list.surgeon_list{
 .list_item{
   --background: var(--card-bg-color);
   --color: var(--small-text-color);
+}
+
+ion-item.search_empty_item{
+  --color: var(--small-text-color);
+  --ion-item-background: var(--card-bg-color);
 }
 
 // make the overall time picker smaller
