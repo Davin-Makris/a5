@@ -1,7 +1,8 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, Input } from '@angular/core';
 import { IonHeader, IonTitle, IonContent, IonCard, IonCardContent, IonCardHeader, IonCardTitle, 
   IonButton, IonButtons, IonToolbar, IonRow, IonCol} from '@ionic/angular';
 import { Calendar, type CalendarData } from '../services/calendar';
+
 
 // High Level Flow:
 // Create a date for all days surrounding the month (6 weeks * 7 days = 42 days)
@@ -28,7 +29,8 @@ export class CalendarViewComponent implements OnInit{
     // the current date
     currDate = new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
     eventsByDay = new Map<string, CalendarData[]>(); // dict mapping day to list of of the calendar events
-
+    @Input() selectedSymptom = 'All';
+    
     constructor(
       private calendar: Calendar,
       private changeDetector: ChangeDetectorRef,
@@ -56,7 +58,18 @@ export class CalendarViewComponent implements OnInit{
     }
 
     eventsForDay(date: Date): CalendarData[] {
-        return this.eventsByDay.get(date.toDateString()) ?? [];
+        let todaysEvents = this.eventsByDay.get(date.toDateString()) ?? [];
+        if (this.selectedSymptom === 'All'){
+            return todaysEvents;
+        }
+        if (this.selectedSymptom === 'Appointments'){
+            return todaysEvents.filter((event) => event.type == 'Appointment');
+        }
+        if (this.selectedSymptom != ''){
+            return todaysEvents.filter( (event) => event.type === 'Symptom' && event.category === this.selectedSymptom, );
+        }
+
+        return [];
     }
 
     private buildRows(){

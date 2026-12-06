@@ -1,6 +1,6 @@
 import { Component, ViewChild } from '@angular/core';
 import { IonHeader, IonTitle, IonContent, IonCard, IonCardContent, IonCardHeader, IonCardTitle,
-        IonDatetime, IonButton
+        IonDatetime, IonButton, IonSelect, IonSelectOption
 } from '@ionic/angular';
 
 import { CalendarViewComponent } from '../calendar-view/calendar-view.component';
@@ -11,18 +11,28 @@ import { Calendar } from '../services/calendar';
   templateUrl: 'tab1.page.html',
   styleUrls: ['tab1.page.scss'],
   imports: [IonHeader, IonTitle, IonContent, IonCard, IonCardContent, IonCardHeader, IonCardTitle, IonDatetime, 
-    CalendarViewComponent, IonButton],
+    CalendarViewComponent, IonButton, IonSelect, IonSelectOption],
 })
 export class Tab1Page {
   constructor(private calendar:Calendar) {
     this.calendar = calendar;
   }
+  selectedSymptom = 'All';
 
   @ViewChild(CalendarViewComponent)
   calendarView?: CalendarViewComponent;
 
-  ionViewWillEnter(): void {
+  dropdownOptions: Set<string> = new Set<string>();
+
+  async ionViewWillEnter(){
+    await this.calendar.waitUntilReady();
+
     this.calendarView?.refreshEvents();
+    this.dropdownOptions.clear();
+
+    for (const symptom of this.calendar.getSymptoms()) {
+      this.dropdownOptions.add(symptom.category);
+    }
   }
 
   clearAllData(){
