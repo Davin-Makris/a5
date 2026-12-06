@@ -25,12 +25,12 @@
         <!--<ion-datetime presentation="date-time" class="appt_picker" id="appt_picker"></ion-datetime> -->
         <ion-datetime-button datetime="datetime" class="time_picker" id="appt_time_button"></ion-datetime-button>
       </ion-item>
-      <ion-button class="custom_appt_button">Save Appointment</ion-button>
+      <ion-button class="custom_appt_button" (click)="makeAppointment(name_input.value?.toString() ?? '')">Save Appointment</ion-button>
 
       <!-- this is the datetime objs that are connected to the buttons-->
       <ion-modal [keepContentsMounted]="true">
         <ng-template>
-          <ion-datetime class="time_picker" id="datetime"></ion-datetime>
+          <ion-datetime class="time_picker" id="datetime" (ionChange)="appointmentDate = $event.detail.value?.toString() ?? ''"></ion-datetime>
         </ng-template>
       </ion-modal>
     </ion-card-content>
@@ -107,7 +107,7 @@
       <ion-item class="list_item">
         {{ doctor.state }} - {{ doctor.name }}
 
-        <ion-button slot="end" class="appt_button"> Save Appointment </ion-button>
+        <ion-button slot="end" class="appt_button" (click)="makeAppointment(doctor.name)"> Save Appointment </ion-button>
       </ion-item>
       } @empty {
       <ion-item>No surgeons found.</ion-item>

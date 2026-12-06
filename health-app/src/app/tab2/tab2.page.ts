@@ -20,6 +20,8 @@ import {
   IonToolbar,
 } from '@ionic/angular';
 
+import { Calendar } from '../services/calendar'
+
 import { Doctor } from '../doctor';
 
 interface DoctorData {
@@ -55,7 +57,10 @@ export class Tab2Page implements OnInit {
   private readonly changeDetector = inject(ChangeDetectorRef);
   private allDoctors: Doctor[] = [];
   selectedState = 'N/A';
+  appointmentDate = '';
   filteredDoctors: Doctor[] = [];
+
+  constructor(private calendar:Calendar) {}
 
   ngOnInit(): void {
     this.http.get<DoctorData>('assets/data/doctors.json').subscribe(({ Items }) => {
@@ -75,5 +80,24 @@ export class Tab2Page implements OnInit {
     }
 
     this.filteredDoctors = this.allDoctors.filter((doctor) => doctor.state === this.selectedState);
+  }
+
+  async makeAppointment(doctorName:string ){
+    const name = doctorName.trim();
+    const date = new Date(this.appointmentDate);
+
+    if (!name || Number.isNaN(date.getTime())) {
+      return;
+    }
+
+    await this.calendar.addAppointment(date, name);
+    console.log("Saved Appointment with " + doctorName + " at " + date.toString())
+  }
+
+  async makeAppointmentGeneric(doctorName:string){
+    //make modal
+    //grab time from modal
+
+    //makeAppointment(doctorName);
   }
 }
