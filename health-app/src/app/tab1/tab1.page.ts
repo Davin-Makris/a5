@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { IonHeader, IonTitle, IonContent, IonCard, IonCardContent, IonCardHeader, IonCardTitle,
         IonDatetime, IonButton
 } from '@ionic/angular';
@@ -16,6 +16,13 @@ import { Calendar } from '../services/calendar';
 export class Tab1Page {
   constructor(private calendar:Calendar) {
     this.calendar = calendar;
+  }
+
+  @ViewChild(CalendarViewComponent)
+  calendarView?: CalendarViewComponent;
+
+  ionViewWillEnter(): void {
+    this.calendarView?.refreshEvents();
   }
 
   clearAllData(){

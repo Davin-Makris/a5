@@ -36,11 +36,16 @@
         <ion-row>
             @for(day of row; track $index){
                 <ion-col>
-                    <span class="num">{{ day }}</span> <!-- show the day's number -->
-                    <!--events: Sympotm | Appointment[] -> None, [Event]
-                      if events[$index] != None
-                      Render each event here 
-                         -->
+                    <span class="num">{{ day.getDate() }}</span> <!-- show the day's number -->
+                    @for (event of eventsForDay(day); track $index){
+                      <div> <!-- Here is where we render the events -->
+                      @if (event.type === 'Appointment') {
+                        Appointment: {{ event.doctor }} <!--Appointment event -->
+                      } @else {
+                        {{ event.category }}: {{ event.severity }}/10 <!--Symptom Event -->
+                      }
+                      </div>
+                    }
                 </ion-col>
             }
         </ion-row>

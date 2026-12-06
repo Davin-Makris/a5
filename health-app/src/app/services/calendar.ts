@@ -120,4 +120,8 @@ export class Calendar {
     await this.storage.reset();
     this.data = [];
   }
+
+  async waitUntilReady(): Promise<void> {
+    await this.ready;
+  }
 }

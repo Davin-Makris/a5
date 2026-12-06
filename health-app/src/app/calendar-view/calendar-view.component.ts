@@ -1,24 +1,18 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { IonHeader, IonTitle, IonContent, IonCard, IonCardContent, IonCardHeader, IonCardTitle, 
   IonButton, IonButtons, IonToolbar, IonRow, IonCol} from '@ionic/angular';
+import { Calendar, type CalendarData } from '../services/calendar';
+
+// High Level Flow:
+// Create a date for all days surrounding the month (6 weeks * 7 days = 42 days)
+// Request the calendar data from the calendar service
+// Create a dict of day to events[]
+// While rendering each day, check dict[day] for events and render each event in that calendar square
 
 export interface CalendarBase {
     date: Date;
-    day: number; // the day that shows, ex: 3, 12, 24
+    day: number; // the day that shows, ex: 4, 19, 27
 }
-
-export interface Appointment extends CalendarBase{
-    type: "Appointment";
-    doctor: string;
-}
-
-export interface Symptom extends CalendarBase{
-    type: "Symptom";
-    category: string;
-    severity: number;
-}
-
-export type CalendarData = Appointment | Symptom;
 
 @Component({
   selector: 'app-calendar-view',
@@ -28,104 +22,74 @@ export type CalendarData = Appointment | Symptom;
     IonButton, IonButtons, IonToolbar, IonCardHeader, IonCardContent, IonCardTitle, IonRow, IonCol],
 })
 export class CalendarViewComponent implements OnInit{
-    data:CalendarData[] = [];
     weekdays: string[] = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-    allDays: number[] = [];
-    rows:number[][] = [[]]; // used to create the calendar in html
+    allDays: Date[] = [];
+    rows:Date[][] = [[]]; // used to create the calendar in html
     // the current date
     currDate = new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
+    eventsByDay = new Map<string, CalendarData[]>(); // dict mapping day to list of of the calendar events
 
-    ngOnInit() {
-      // set the allDays array
-      for (var day of this.days){
-        this.allDays.push(day.date.getDate());
-      }
+    constructor(
+      private calendar: Calendar,
+      private changeDetector: ChangeDetectorRef,
+    ) {}
 
-      // set the rows array
-      let currentRow: number[] = [];
-      for (let i = 0; i < this.allDays.length; i++){
-        if (i%7 == 0 && i!=0){
-          this.rows.push(currentRow);
-          currentRow = []
-        }
-        currentRow.push(this.allDays[i]);
-     }
+
+    async ngOnInit() {
+      this.buildRows();
+
+      await this.calendar.waitUntilReady();
+      this.buildEventsByDay();
+      this.changeDetector.markForCheck();
     }
 
-    // orders the events from earliest date to the latest date
-    // sorts the CalendarData array
-    // called by addAppt and addSymptom
-    private insertSortedDate(newData: CalendarData): void {
-        let newDate = newData.date;
-        let low = 0;
-        let high = this.data.length;
-        const target = newDate.getTime();
+    buildEventsByDay(): void {
+        this.eventsByDay.clear();
 
-        while (low < high) { //binary search the data to find insert index
-            const mid = (low + high) >>> 1;
-            let date = this.data[mid].date;
-            if (date.getTime() < target) {
-                low = mid + 1;
-            } else {
-                high = mid;
+        for (const event of this.calendar.getFullCalendarData()) {
+            const key = event.date.toDateString();
+            const events = this.eventsByDay.get(key) ?? [];
+
+            events.push(event);
+            this.eventsByDay.set(key, events);
+        }
+    }
+
+    eventsForDay(date: Date): CalendarData[] {
+        return this.eventsByDay.get(date.toDateString()) ?? [];
+    }
+
+    private buildRows(){
+        this.allDays = [];
+        this.rows = [];
+        // set the allDays array
+        for (var day of this.days){
+            this.allDays.push(day.date);
+        }
+
+        // set the rows array
+        let currentRow: Date[] = [];
+        for (let i = 0; i < this.allDays.length; i++){
+            if (i%7 == 0 && i!=0){
+                this.rows.push(currentRow);
+                currentRow = []
             }
+            currentRow.push(this.allDays[i]);
         }
-
-        this.data.splice(low, 0, newData);
+        this.rows.push(currentRow);
     }
 
-    // -----GETTERS----
-    getSymptoms() : Symptom[] {
-        return this.data.filter((element): element is Symptom => element.type === "Symptom");
-    }
-
-    getAppointments() : Appointment[] {
-        return this.data.filter((element): element is Appointment => element.type === "Appointment");
-    }
-
-    getFullCalendarData(): CalendarData[]{
-        return this.data;
+    refreshEvents(): void {
+        this.buildEventsByDay();
+        this.changeDetector.markForCheck();
     }
 
     // returns the month label ex: "March"
     get monthLabel(): string {
-    return this.currDate.toLocaleDateString(undefined, {
-      month: 'long',
-      year: 'numeric',
-    });
-  }
-
-    // delete appt/symptom
-    removeItem(itemToRemove: CalendarData): boolean {
-        const index = this.data.indexOf(itemToRemove);
-        if (index !== -1) {
-            this.data.splice(index, 1);
-            return true;
-        }
-        return false;
-    }
-
-    // add the objs to the list data 
-    addAppointment(date:Date, doctor:string ) : void {
-        let appointment:Appointment = this.createAppointment(date, doctor);
-        this.insertSortedDate(appointment);
-    }
-
-    addSymptom(date:Date, category:string, severity:number){
-        let symptom: Symptom = this.createSymptom(date, category, severity);
-        this.insertSortedDate(symptom);
-    }
-
-    // make the interface objs
-    private createAppointment(date:Date, doctor:string): Appointment{
-        let appointment : Appointment ={type: "Appointment", date: date, day:date.getDate(), doctor: doctor};
-        return appointment;
-    }
-
-    private createSymptom(date:Date, category:string, severity:number) : Symptom{
-        date.setHours(23, 59); // set it to midnight so it gets sorted after appointments
-        let symptom: Symptom = {type:"Symptom", date:date, day:date.getDate(), category:category, severity:severity};
-        return symptom;
+        return this.currDate.toLocaleDateString(undefined, {
+        month: 'long',
+        year: 'numeric',
+        });
     }
 
     // shift the month by 1 or -1 - for nav buttons on the calendar
@@ -135,6 +99,7 @@ export class CalendarViewComponent implements OnInit{
             this.currDate.getMonth() + toShift,
             1
         );
+        this.buildRows();
     }
 
     // used to build the calendar in html
@@ -161,10 +126,6 @@ export class CalendarViewComponent implements OnInit{
         }
 
         return toReturn;
-    }
-
-    showOnlySymptom(symptom:string): void{
-        //Edit events so that it is only populated by symptom
     }
 
 }
