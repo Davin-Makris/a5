@@ -14,7 +14,7 @@ import { Calendar } from '../services/calendar';
 })
 export class Tab3Page {
   constructor(private calendar: Calendar) {}
-  symptomDate: string = '';
+  symptomDate: string = new Date().toISOString();
 
   async LogSymptom(category: string, severity: number): Promise<void> {
     if (!category || !this.symptomDate || !severity || severity < 1 || severity > 10) {

@@ -35,7 +35,8 @@ export class Tab1Page {
     }
   }
 
-  clearAllData(){
-    this.calendar.clearData();
+  async clearAllData(){
+    await this.calendar.clearData();
+    this.calendarView?.refreshEvents();
   }
 }

@@ -48,7 +48,7 @@ export class Tab2Page implements OnInit {
   constructor(private calendar:Calendar) {}
 
   ngOnInit(): void {
-    this.http.get<DoctorData>('app/assets/data/doctors.json').subscribe(({ Items }) => {
+    this.http.get<DoctorData>('assets/data/doctors.json').subscribe(({ Items }) => {
       this.allDoctors = Items.flatMap(({ State, Doctors }) => Doctors.map((name) => new Doctor(State, name)));
 
       this.filterByState(this.selectedState);
