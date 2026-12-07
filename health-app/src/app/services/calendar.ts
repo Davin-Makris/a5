@@ -137,8 +137,8 @@ export class Calendar {
             this.insertSortedDate(oldTempElement);
         }
     });
+    
     this.save();
-    window.dispatchEvent(new Event('calendar-changed'));
   }
 
   public async undoApptointment(){

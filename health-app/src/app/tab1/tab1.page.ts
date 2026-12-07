@@ -53,5 +53,6 @@ export class Tab1Page {
   // for the cancel toast
   public cancelClearData(){
     this.calendar.undoClear();
+    window.dispatchEvent(new Event('calendar-changed'));
   }
 }
