@@ -51,11 +51,13 @@ ion-button.calendar_button{
     --background: var(--button-bg-color);
     --color: var(--heading-text-color);
     color: var(--heading-text-color);
+    border-radius: 6px;
 }
 
 .weekdays{
     background-color: var(--dropdown-bg-color);
     color: var(--small-text-color);
+    border-radius: 6px;
 }
 
 
