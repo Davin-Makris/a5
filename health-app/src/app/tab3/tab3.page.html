@@ -145,7 +145,7 @@
       <ion-item id="appt_text">
         When did this symptom occur?
         <!--<ion-datetime presentation="date-time" class="appt_picker" id="appt_picker"></ion-datetime> -->
-        <ion-datetime-button datetime="datetime" class="time_picker" id="symptom_time_button"></ion-datetime-button>
+        <ion-datetime-button datetime="custom-symptom-datetime" class="time_picker" id="symptom_time_button"></ion-datetime-button>
       </ion-item>
       <ion-button
         class="symptom_button"
@@ -159,7 +159,7 @@
         <ng-template>
           <ion-datetime
             class="time_picker"
-            id="datetime"
+            id="custom-symptom-datetime"
             (ionChange)="symptomDate = $event.detail.value?.toString() ?? ''"
           ></ion-datetime>
         </ng-template>

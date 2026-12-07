@@ -42,7 +42,7 @@ export class Tab2Page implements OnInit {
   private readonly changeDetector = inject(ChangeDetectorRef);
   private allDoctors: Doctor[] = [];
   selectedState = 'N/A';
-  appointmentDate = '';
+  appointmentDate = new Date().toISOString();
   filteredDoctors: Doctor[] = [];
 
   constructor(private calendar:Calendar) {}

@@ -112,7 +112,6 @@ export class Calendar {
   }
 
   private createSymptom(date: Date, category: string, severity: number): Symptom {
-    date.setHours(23, 59);
     return { type: 'Symptom', date, category, severity };
   }
 

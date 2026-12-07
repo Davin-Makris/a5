@@ -23,14 +23,14 @@
       <ion-item id="appt_text">
         Appointment Information
         <!--<ion-datetime presentation="date-time" class="appt_picker" id="appt_picker"></ion-datetime> -->
-        <ion-datetime-button datetime="datetime" class="time_picker" id="appt_time_button"></ion-datetime-button>
+        <ion-datetime-button datetime="custom-appointment-datetime" class="time_picker" id="appt_time_button"></ion-datetime-button>
       </ion-item>
       <ion-button class="custom_appt_button" (click)="makeAppointment(name_input.value?.toString() ?? '')">Save Appointment</ion-button>
 
       <!-- this is the datetime objs that are connected to the buttons-->
       <ion-modal [keepContentsMounted]="true">
         <ng-template>
-          <ion-datetime class="time_picker" id="datetime" (ionChange)="appointmentDate = $event.detail.value?.toString() ?? ''"></ion-datetime>
+          <ion-datetime class="time_picker" id="custom-appointment-datetime" (ionChange)="appointmentDate = $event.detail.value?.toString() ?? ''"></ion-datetime>
         </ng-template>
       </ion-modal>
     </ion-card-content>
@@ -110,7 +110,7 @@
         <!-- modal for date popup when the save appt button is clicked-->
         <ion-modal trigger="save_appt_button_{{$index}}">
           <ng-template>
-            <ion-datetime class="time_picker" id="datetime" (ionChange)="appointmentDate = $event.detail.value?.toString() ?? ''"></ion-datetime>
+            <ion-datetime class="time_picker" (ionChange)="appointmentDate = $event.detail.value?.toString() ?? ''"></ion-datetime>
             <ion-button class="appt_button" (click)="makeAppointment(doctor.name)">Save</ion-button>
           </ng-template>
         </ion-modal>
