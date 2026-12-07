@@ -31,9 +31,18 @@
               id="pain_input"
             ></ion-input>
           </ion-item>
-          <ion-button class="symptom_button" (click)="LogSymptom('Pain', +(painSeverity.value ?? 0))">
+          <ion-button id="save_pain" class="symptom_button" (click)="LogSymptom('Pain', +(painSeverity.value ?? 0))">
             Save Symptom
           </ion-button>
+
+          <!-- modal for date popup when the save button is clicked-->
+          <ion-modal trigger="save_pain" class="modal_popup">
+            <ng-template>
+              <ion-datetime class="time_picker" (ionChange)="symptomDate = $event.detail.value?.toString() ?? ''"></ion-datetime>
+              <ion-button class="appt_button" (click)="LogSymptom('Pain', +(painSeverity.value ?? 0))">Save</ion-button>
+            </ng-template>
+          </ion-modal>
+
         </ion-card-content>
       </ion-card>
 
@@ -56,9 +65,18 @@
               id="fatigue_input"
             ></ion-input>
           </ion-item>
-          <ion-button class="symptom_button" (click)="LogSymptom('Fatigue', +(fatigueSeverity.value ?? 0))">
+          <ion-button id="save_fatigue" class="symptom_button" (click)="LogSymptom('Fatigue', +(fatigueSeverity.value ?? 0))">
             Save Symptom
           </ion-button>
+
+          <!-- modal for date popup when the save button is clicked-->
+          <ion-modal trigger="save_fatigue" class="modal_popup">
+            <ng-template>
+              <ion-datetime class="time_picker" (ionChange)="symptomDate = $event.detail.value?.toString() ?? ''"></ion-datetime>
+              <ion-button class="appt_button" (click)="LogSymptom('Fatigue', +(fatigueSeverity.value ?? 0))">Save</ion-button>
+            </ng-template>
+          </ion-modal>
+
         </ion-card-content>
       </ion-card>
 
@@ -81,9 +99,18 @@
               id="bleeding_input"
             ></ion-input>
           </ion-item>
-          <ion-button class="symptom_button" (click)="LogSymptom('Bleeding', +(bleedingSeverity.value ?? 0))">
+          <ion-button id="save_bleeding" class="symptom_button" (click)="LogSymptom('Bleeding', +(bleedingSeverity.value ?? 0))">
             Save Symptom
           </ion-button>
+
+          <!-- modal for date popup when the save button is clicked-->
+          <ion-modal trigger="save_bleeding" class="modal_popup">
+            <ng-template>
+              <ion-datetime class="time_picker" (ionChange)="symptomDate = $event.detail.value?.toString() ?? ''"></ion-datetime>
+              <ion-button class="appt_button" (click)="LogSymptom('Bleeding', +(bleedingSeverity.value ?? 0))">Save</ion-button>
+            </ng-template>
+          </ion-modal>
+
         </ion-card-content>
       </ion-card>
 
@@ -106,9 +133,18 @@
               id="nausea_input"
             ></ion-input>
           </ion-item>
-          <ion-button class="symptom_button" (click)="LogSymptom('Nausea', +(nauseaSeverity.value ?? 0))">
+          <ion-button id="save_nausea" class="symptom_button" (click)="LogSymptom('Nausea', +(nauseaSeverity.value ?? 0))">
             Save Symptom
           </ion-button>
+
+          <!-- modal for date popup when the save button is clicked-->
+          <ion-modal trigger="save_nausea" class="modal_popup">
+            <ng-template>
+              <ion-datetime class="time_picker" (ionChange)="symptomDate = $event.detail.value?.toString() ?? ''"></ion-datetime>
+              <ion-button class="appt_button" (click)="LogSymptom('Nausea', +(nauseaSeverity.value ?? 0))">Save</ion-button>
+            </ng-template>
+          </ion-modal>
+
         </ion-card-content>
       </ion-card>
 
