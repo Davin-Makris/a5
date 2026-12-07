@@ -26,9 +26,9 @@
         <ion-datetime-button datetime="custom-appointment-datetime" class="time_picker" id="appt_time_button"></ion-datetime-button>
       </ion-item>
       <ion-button id="save_custom_appt_button" class="custom_appt_button" 
-            (click)="makeAppointment(name_input.value?.toString() ?? '')">Save Appointment</ion-button>
+            (click)="makeAppointment(name_input.value?.toString() ?? '', customAppointmentToast)">Save Appointment</ion-button>
         <ion-toast
-        trigger="save_custom_appt_button"
+        #customAppointmentToast
         position="top"
         class="action_toast"
         message="Saved!"
@@ -121,9 +121,9 @@
           <ng-template>
             <ion-datetime class="time_picker" (ionChange)="appointmentDate = $event.detail.value?.toString() ?? ''"></ion-datetime>
             <!-- this button actually saves the appt-->
-            <ion-button id="save_dctr_appt_{{$index}}" class="appt_button" (click)="makeAppointment(doctor.name)">Save</ion-button>
+            <ion-button id="save_dctr_appt_{{$index}}" class="appt_button" (click)="makeAppointment(doctor.name, doctorAppointmentToast)">Save</ion-button>
             <ion-toast
-              trigger="save_dctr_appt_{{$index}}"
+              #doctorAppointmentToast
               position="top"
               class="action_toast"
               message="Saved!"

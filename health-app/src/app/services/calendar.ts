@@ -138,6 +138,7 @@ export class Calendar {
         }
     });
     this.save();
+    window.dispatchEvent(new Event('calendar-changed'));
   }
 
   public async undoApptointment(){
@@ -145,8 +146,8 @@ export class Calendar {
         return;
     }
     await this.removeItem(this.mostRecentAppointment);
-    this.save();
-    
+
+
   }
 
   public async undoSymptom(){
@@ -154,7 +155,8 @@ export class Calendar {
         return;
     }
     await this.removeItem(this.mostRecentSymptom);
-    this.save();
+
+    this.mostRecentSymptom = undefined;
   }
 
   async waitUntilReady(): Promise<void> {

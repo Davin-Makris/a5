@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit, Input } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, Input, HostListener } from '@angular/core';
 import { IonHeader, IonTitle, IonContent, IonCard, IonCardContent, IonCardHeader, IonCardTitle, 
   IonButton, IonButtons, IonToolbar, IonRow, IonCol} from '@ionic/angular';
 import { Calendar, type CalendarData } from '../services/calendar';
@@ -92,6 +92,7 @@ export class CalendarViewComponent implements OnInit{
         this.rows.push(currentRow);
     }
 
+    @HostListener('window:calendar-changed')
     refreshEvents(): void {
         this.buildEventsByDay();
         this.changeDetector.markForCheck();

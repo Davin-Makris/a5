@@ -52,7 +52,7 @@ export class Tab2Page implements OnInit {
       role: 'cancel',
       handler: () => {
         this.cancelSaveData();
-      },
+      }
     }
   ];
 
@@ -78,7 +78,7 @@ export class Tab2Page implements OnInit {
     this.filteredDoctors = this.allDoctors.filter((doctor) => doctor.state === this.selectedState);
   }
 
-  async makeAppointment(doctorName:string ){
+  async makeAppointment(doctorName: string, toast: IonToast): Promise<void> {
     const name = doctorName.trim();
     const date = new Date(this.appointmentDate);
 
@@ -88,6 +88,7 @@ export class Tab2Page implements OnInit {
     }
 
     await this.calendar.addAppointment(date, name);
+    await toast.present();
     console.log("Saved Appointment with " + doctorName + " at " + date.toString())
   }
 
@@ -99,7 +100,8 @@ export class Tab2Page implements OnInit {
   }
 
   // cancel func for the toast
-  public cancelSaveData(){
-    this.calendar.undoApptointment();
+  public async cancelSaveData(): Promise<void> {
+    await this.calendar.undoApptointment();
+    window.dispatchEvent(new Event('calendar-changed'));
   }
 }
