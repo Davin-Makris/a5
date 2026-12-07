@@ -119,7 +119,7 @@
         <!-- modal for date popup when the save appt button is clicked-->
         <ion-modal class="save_appt_modal" trigger="save_appt_button_{{$index}}">
           <ng-template>
-            <ion-datetime class="time_picker" (ionChange)="appointmentDate = $event.detail.value?.toString() ?? ''"></ion-datetime>
+            <ion-datetime class="time_picker" presentation="date-time" (ionChange)="appointmentDate = $event.detail.value?.toString() ?? ''"></ion-datetime>
             <!-- this button actually saves the appt-->
             <ion-button id="save_dctr_appt_{{$index}}" class="modal_appt_button" (click)="makeAppointment(doctor.name, doctorAppointmentToast)">Save</ion-button>
             <ion-toast

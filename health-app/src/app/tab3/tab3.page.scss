@@ -33,12 +33,27 @@ ion-header{
 }
 
 ion-button.symptom_button{
-    //align-items: right;
-    //justify-content: right;
     background-color: var(--button-bg-color);
     color: var(--small-text-color);
     --background: var(--button-bg-color);
     --color: var(--small-text-color);
+}
+
+ion-modal.modal_popup{
+  --height: 58%;
+  --width: 20%;
+  --border-radius: 16px;
+  --box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+ion-modal.modal_popup::part(backdrop) {
+  background: rgba(209, 213, 219);
+  opacity: 3;
+}
+
+ion-button.sympt_save_button{
+  --background: var(--button-bg-color);
+  --color: var(--small-text-color);
 }
 
 ion-toast.action_toast{
@@ -54,7 +69,6 @@ ion-toast.action_toast{
   --wheel-fade-background-rgb: var(--ion-card-background, #fff);
   //--background: #975E83; // #222428
   //--color: white;
-  margin-left: 2%;
   display: flex;
   align-items: left;
   justify-content: left;
