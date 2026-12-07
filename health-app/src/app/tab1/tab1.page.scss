@@ -1,0 +1,87 @@
+
+:host{
+  --page-bg-color : #D6999F;
+  --card-bg-color: #DFD4CE;
+  --innercard-bg-color: #EFE9E6;
+  --heading-text-color: black;
+  --small-text-color: black;
+  --button-bg-color:  #B082A1; // or #B8516D;
+  --dropdown-bg-color: #C7B3A9;
+}
+
+ion-card{
+   border-radius: 16px;
+}
+
+ion-content {
+  // var(--var-name, fallback)
+  --ion-background-color: var(--page-bg-color);
+}
+
+
+ion-card-title{
+  color: var(--heading-text-color);
+}
+
+ion-card-content{
+  color: var(--small-text-color);
+}
+
+ion-header{
+  background-color: var(--card-bg-color);
+}
+
+ion-button.home_button{
+    //align-items: right;
+    //justify-content: right;
+    background-color: var(--button-bg-color);
+    color: var(--small-text-color);
+    --background: var(--button-bg-color);
+    --color: var(--small-text-color);
+    margin-left: 2%;
+}
+
+// make the overall time picker smaller
+.time_picker {
+  // shrink the wheel rows and text
+  --wheel-item-height: 18px;
+  --wheel-item-font-size: 1rem;
+  --wheel-fade-background-rgb: var(--ion-card-background, #fff);
+  //--background: #975E83; // #222428
+  //--color: white;
+  margin-left: 2%;
+  display: flex;
+  align-items: left;
+  justify-content: left;
+}
+
+// the wheel area
+.time_picker::part(wheel-item) {
+  font-size: 0.95rem;
+  color: var(--small-text-color);
+}
+
+.time_picker::part(wheel-item active) {
+  font-weight: 600;
+}
+
+.main_title{
+  margin: 1%;
+  color: var(--heading-text-color);
+  background-color: var(--card-bg-color);
+}
+
+.home_card{
+  background-color: var(--card-bg-color);
+  color: var(--small-text-color);
+  margin: 3%
+}
+
+.dropdown_select{
+    --background: var(--card-bg-color);
+    color: var(--small-text-color);
+    margin-left: 2%;
+}
+
+
+

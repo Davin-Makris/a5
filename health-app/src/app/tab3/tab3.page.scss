@@ -1,6 +1,3 @@
-// page bg color: #DCA7AC
-// card bg color: #B8516D - white text
-// dark content color: #975E83
 
 :host{
   --page-bg-color : #D6999F;
@@ -8,12 +5,11 @@
   --innercard-bg-color: #EFE9E6;
   --heading-text-color: black;
   --small-text-color: black;
-  --button-bg-color:  #B082A1; // #B8516D; /* or maybe #0F6C95 */
+  --button-bg-color:  #B082A1; // or #B8516D;
   --dropdown-bg-color: #C7B3A9;
 }
 
 ion-card{
-   // overflow-y: auto; // enable vertical scroll
    border-radius: 16px;
 }
 
@@ -52,17 +48,6 @@ ion-button.symptom_button{
   --wheel-fade-background-rgb: var(--ion-card-background, #fff);
   //--background: #975E83; // #222428
   //--color: white;
-
-  //background-color: #975E83;
-  //color: white;
-  //width: 300px;
-  //max-width: 300px;
-  //height: 180px;
-  //border-radius: 12px;
-  //padding-bottom: 5%;
-  //margin: 2%;
-  //margin-right: auto;
-  //margin-bottom: 5%;
   margin-left: 2%;
   display: flex;
   align-items: left;

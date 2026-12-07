@@ -1,10 +1,10 @@
 <!-- CALENDAR COMPONENT-->
 
 <ion-card-header>
-  <ion-toolbar>
+  <ion-toolbar class="month_wrapper">
     <!-- shift the month backward 1-->
     <ion-buttons slot="start">
-      <ion-button (click)="shiftMonth(-1)" aria-label="Previous month">‹</ion-button>
+      <ion-button class="calendar_button" (click)="shiftMonth(-1)" aria-label="Previous month">‹</ion-button>
     </ion-buttons>
 
     <!-- current month-->
@@ -12,7 +12,7 @@
 
     <!-- shift the month forward 1-->
     <ion-buttons slot="end">
-      <ion-button (click)="shiftMonth(1)" aria-label="Next month">›</ion-button>
+      <ion-button class="calendar_button" (click)="shiftMonth(1)" aria-label="Next month">›</ion-button>
     </ion-buttons>
   </ion-toolbar>
 </ion-card-header>

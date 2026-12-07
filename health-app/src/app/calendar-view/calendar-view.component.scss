@@ -1,0 +1,69 @@
+
+:host{
+  --page-bg-color : #D6999F;
+  --card-bg-color: #DFD4CE;
+  --innercard-bg-color: #EFE9E6;
+  --heading-text-color: black;
+  --small-text-color: black;
+  --button-bg-color:  #B082A1; // or #B8516D;
+  --dropdown-bg-color: #C7B3A9;
+}
+
+ion-card{
+   border-radius: 16px;
+}
+
+ion-content {
+  // var(--var-name, fallback)
+  --ion-background-color: var(--page-bg-color);
+}
+
+
+ion-card-title{
+  color: var(--heading-text-color);
+}
+
+ion-card-content{
+  color: var(--small-text-color);
+}
+
+ion-header{
+  background-color: var(--card-bg-color);
+}
+
+ion-button.calendar_button{
+    //align-items: right;
+    //justify-content: right;
+    background-color: var(--button-bg-color);
+    color: var(--small-text-color);
+    --background: var(--button-bg-color);
+    --color: var(--small-text-color);
+    //margin-left: 2%;
+}
+
+.home_card{
+  background-color: var(--card-bg-color);
+  color: var(--small-text-color);
+  margin: 3%
+}
+
+.month_wrapper{
+    --background: var(--button-bg-color);
+    --color: var(--heading-text-color);
+    color: var(--heading-text-color);
+}
+
+.weekdays{
+    background-color: var(--dropdown-bg-color);
+    color: var(--small-text-color);
+}
+
+
+.dropdown_select{
+    --background: var(--card-bg-color);
+    color: var(--small-text-color);
+    margin-left: 2%;
+}
+
+
+

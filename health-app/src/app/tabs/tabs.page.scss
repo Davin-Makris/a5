@@ -1,1 +1,21 @@
+:host{
+  --page-bg-color : #D6999F;
+  --card-bg-color: #DFD4CE;
+  --innercard-bg-color: #EFE9E6;
+  --heading-text-color: black;
+  --small-text-color: black;
+  --button-bg-color:  #B082A1; // or #B8516D;
+  --dropdown-bg-color: #C7B3A9;
+}
 
+ion-icon{
+    color: black; 
+}
+
+.nav_bar{
+    --background: var(--button-bg-color);
+}
+
+.nav_label{
+    color: black; 
+}

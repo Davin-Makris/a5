@@ -5,26 +5,27 @@
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-card>
+  <ion-card class="home_card">
     <ion-card-header>
       <ion-card-title>Your Calendar</ion-card-title>
     </ion-card-header>
 
     <ion-select
+    class="dropdown_select"
     [value]="selectedSymptom"
     (ionChange)="selectedSymptom = $event.detail.value"
     >
-      <ion-select-option value="All">
+      <ion-select-option class="selct_option" value="All">
         Show All
       </ion-select-option>
 
       @for (option of dropdownOptions; track option) {
-        <ion-select-option [value]="option">
+        <ion-select-option class="selct_option" [value]="option">
           {{ option }}
         </ion-select-option>
       }
 
-      <ion-select-option value="Appointments">
+      <ion-select-option class="selct_option" value="Appointments">
         Appointments
       </ion-select-option>
     </ion-select>
@@ -34,5 +35,5 @@
     </ion-card-content>
   </ion-card>
 
-  <ion-button id="clear_data_button" (click)="clearAllData()">Clear All Data</ion-button>
+  <ion-button class="home_button" id="clear_data_button" (click)="clearAllData()">Clear All Data</ion-button>
 </ion-content>
