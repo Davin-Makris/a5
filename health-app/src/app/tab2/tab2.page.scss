@@ -35,6 +35,18 @@ ion-header{
   background-color: var(--card-bg-color);
 }
 
+ion-modal.save_appt_modal{
+  --height: 58%;
+  --width: 20%;
+  --border-radius: 16px;
+  --box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+ion-modal.save_appt_modal::part(backdrop) {
+  background: rgba(209, 213, 219);
+  opacity: 3;
+}
+
 ion-button.appt_button{
     align-items: right;
     justify-content: right;
@@ -53,6 +65,14 @@ ion-button.custom_appt_button{
     color: var(--small-text-color);
     --background: var(--button-bg-color);
     --color: var(--small-text-color);
+}
+
+ion-button.modal_appt_button{
+    background-color: var(--button-bg-color);
+    color: var(--small-text-color);
+    --background: var(--button-bg-color);
+    --color: var(--small-text-color);
+    border-radius: 6px;
 }
 
 ion-list.surgeon_list{
@@ -83,18 +103,7 @@ ion-toast.action_toast{
   --wheel-fade-background-rgb: var(--ion-card-background, #fff);
   //--background: #975E83; // #222428
   //--color: white;
-
-  //background-color: #975E83;
-  //color: white;
-  //width: 300px;
-  //max-width: 300px;
-  //height: 180px;
-  //border-radius: 12px;
-  //padding-bottom: 5%;
-  //margin: 2%;
-  //margin-right: auto;
-  //margin-bottom: 5%;
-  margin-left: 2%;
+  border-radius: 12px;
   display: flex;
   align-items: left;
   justify-content: left;
