@@ -39,6 +39,6 @@ export class Tab3Page {
 
   // func for the cancel toast for symptoms
   public cancelSaveSymptom(){
-
+    this.calendar.undoSymptom();
   }
 }

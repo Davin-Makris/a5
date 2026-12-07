@@ -20,7 +20,7 @@ import {
   IonToast
 } from '@ionic/angular';
 
-import { Calendar } from '../services/calendar'
+import { Calendar, Appointment } from '../services/calendar'
 
 import { Doctor } from '../doctor';
 
@@ -100,6 +100,6 @@ export class Tab2Page implements OnInit {
 
   // cancel func for the toast
   public cancelSaveData(){
-
+    this.calendar.undoApptointment();
   }
 }

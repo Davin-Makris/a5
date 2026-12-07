@@ -27,6 +27,10 @@ export class Calendar {
   private readonly storageKey = 'calendar';
 
   data: CalendarData[] = [];
+  private tempData: CalendarData[] = [];
+  private mostRecentAppointment?:Appointment;
+  private mostRecentSymptom?:Symptom;
+
   private readonly ready = this.load();
 
   private async load(): Promise<void> {
@@ -97,14 +101,20 @@ export class Calendar {
 
   async addAppointment(date: Date, doctor: string): Promise<void> {
     await this.ready;
-    this.insertSortedDate(this.createAppointment(date, doctor));
+    let appt = this.createAppointment(date, doctor)
+    this.insertSortedDate(appt);
     await this.save();
+
+    this.mostRecentAppointment = appt;
   }
 
   async addSymptom(date: Date, category: string, severity: number): Promise<void> {
     await this.ready;
-    this.insertSortedDate(this.createSymptom(date, category, severity));
+    let symptom = this.createSymptom(date, category, severity)
+    this.insertSortedDate(symptom);
     await this.save();
+
+    this.mostRecentSymptom = symptom;
   }
 
   private createAppointment(date: Date, doctor: string): Appointment {
@@ -116,8 +126,35 @@ export class Calendar {
   }
 
   public async clearData(){
+    this.tempData = this.data;
     await this.storage.reset();
     this.data = [];
+  }
+
+  public async undoClear(){
+    this.tempData.forEach(oldTempElement => {
+        if (!this.data.some((dataObj) => dataObj === oldTempElement)){
+            this.insertSortedDate(oldTempElement);
+        }
+    });
+    this.save();
+  }
+
+  public async undoApptointment(){
+    if (!this.mostRecentAppointment){
+        return;
+    }
+    await this.removeItem(this.mostRecentAppointment);
+    this.save();
+    
+  }
+
+  public async undoSymptom(){
+    if (!this.mostRecentSymptom){
+        return;
+    }
+    await this.removeItem(this.mostRecentSymptom);
+    this.save();
   }
 
   async waitUntilReady(): Promise<void> {
