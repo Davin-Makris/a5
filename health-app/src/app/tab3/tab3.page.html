@@ -39,7 +39,16 @@
           <ion-modal trigger="save_pain" class="modal_popup">
             <ng-template>
               <ion-datetime class="time_picker" (ionChange)="symptomDate = $event.detail.value?.toString() ?? ''"></ion-datetime>
-              <ion-button class="appt_button" (click)="LogSymptom('Pain', +(painSeverity.value ?? 0))">Save</ion-button>
+              <ion-button id="pain_save_button" class="appt_button" 
+                (click)="LogSymptom('Pain', +(painSeverity.value ?? 0))">Save</ion-button>
+              <ion-toast
+                trigger="pain_save_button"
+                position="top"
+                class="action_toast"
+                message="Saved!"
+                [duration]="5000"
+                [buttons]="toastButtons"
+            ></ion-toast>
             </ng-template>
           </ion-modal>
 
@@ -73,7 +82,16 @@
           <ion-modal trigger="save_fatigue" class="modal_popup">
             <ng-template>
               <ion-datetime class="time_picker" (ionChange)="symptomDate = $event.detail.value?.toString() ?? ''"></ion-datetime>
-              <ion-button class="appt_button" (click)="LogSymptom('Fatigue', +(fatigueSeverity.value ?? 0))">Save</ion-button>
+              <ion-button id="fatigue_save_button" class="appt_button" 
+                (click)="LogSymptom('Fatigue', +(fatigueSeverity.value ?? 0))">Save</ion-button>
+              <ion-toast
+                trigger="fatigue_save_button"
+                position="top"
+                class="action_toast"
+                message="Saved!"
+                [duration]="5000"
+                [buttons]="toastButtons"
+            ></ion-toast>
             </ng-template>
           </ion-modal>
 
@@ -107,7 +125,16 @@
           <ion-modal trigger="save_bleeding" class="modal_popup">
             <ng-template>
               <ion-datetime class="time_picker" (ionChange)="symptomDate = $event.detail.value?.toString() ?? ''"></ion-datetime>
-              <ion-button class="appt_button" (click)="LogSymptom('Bleeding', +(bleedingSeverity.value ?? 0))">Save</ion-button>
+              <ion-button id="bleeding_save_button" class="appt_button" 
+                (click)="LogSymptom('Bleeding', +(bleedingSeverity.value ?? 0))">Save</ion-button>
+              <ion-toast
+                trigger="bleeding_save_button"
+                position="top"
+                class="action_toast"
+                message="Saved!"
+                [duration]="5000"
+                [buttons]="toastButtons"
+            ></ion-toast>
             </ng-template>
           </ion-modal>
 
@@ -141,7 +168,16 @@
           <ion-modal trigger="save_nausea" class="modal_popup">
             <ng-template>
               <ion-datetime class="time_picker" (ionChange)="symptomDate = $event.detail.value?.toString() ?? ''"></ion-datetime>
-              <ion-button class="appt_button" (click)="LogSymptom('Nausea', +(nauseaSeverity.value ?? 0))">Save</ion-button>
+              <ion-button id="nausea_save_button" class="appt_button" 
+                (click)="LogSymptom('Nausea', +(nauseaSeverity.value ?? 0))">Save</ion-button>
+              <ion-toast
+                trigger="nausea_save_button"
+                position="top"
+                class="action_toast"
+                message="Saved!"
+                [duration]="5000"
+                [buttons]="toastButtons"
+            ></ion-toast>
             </ng-template>
           </ion-modal>
 
@@ -184,11 +220,20 @@
         <ion-datetime-button datetime="custom-symptom-datetime" class="time_picker" id="symptom_time_button"></ion-datetime-button>
       </ion-item>
       <ion-button
+        id="custom_symptom_button"
         class="symptom_button"
         (click)="LogSymptom(customCategory.value?.toString() ?? '', +(customSeverity.value ?? 0))"
       >
         Save Symptom
       </ion-button>
+        <ion-toast
+          trigger="custom_symptom_button"
+          position="top"
+          class="action_toast"
+          message="Saved!"
+          [duration]="5000"
+          [buttons]="toastButtons"
+      ></ion-toast>
 
       <!-- this is the datetime objs that are connected to the buttons-->
       <ion-modal [keepContentsMounted]="true">

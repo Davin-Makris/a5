@@ -17,6 +17,7 @@ import {
   IonSelect,
   IonSelectOption,
   IonTitle,
+  IonToast
 } from '@ionic/angular';
 
 import { Calendar } from '../services/calendar'
@@ -34,7 +35,7 @@ interface DoctorData {
   imports: [
     IonHeader, IonTitle,
     IonContent, IonCard, IonCardTitle, IonCardContent, IonCardHeader, IonButton, IonList,
-    IonItem, IonInput, IonDatetime, IonDatetimeButton, IonModal, IonSelect, IonSelectOption,
+    IonItem, IonInput, IonDatetime, IonDatetimeButton, IonModal, IonSelect, IonSelectOption, IonToast
   ],
 })
 export class Tab2Page implements OnInit {
@@ -44,6 +45,16 @@ export class Tab2Page implements OnInit {
   selectedState = 'N/A';
   appointmentDate = new Date().toISOString();
   filteredDoctors: Doctor[] = [];
+
+    public toastButtons = [
+    {
+      text: 'Cancel',
+      role: 'cancel',
+      handler: () => {
+        this.cancelSaveData();
+      },
+    }
+  ];
 
   constructor(private calendar:Calendar) {}
 
@@ -85,5 +96,10 @@ export class Tab2Page implements OnInit {
     //grab time from modal
 
     //makeAppointment(doctorName);
+  }
+
+  // cancel func for the toast
+  public cancelSaveData(){
+
   }
 }

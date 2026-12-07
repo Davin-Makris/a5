@@ -9,6 +9,7 @@
   --small-text-color: black;
   --button-bg-color:  #B082A1; // #B8516D; /* or maybe #0F6C95 */
   --dropdown-bg-color: #C7B3A9;
+  --toast-bg-color: #7DCFF2;
 }
 
 ion-card{
@@ -67,6 +68,11 @@ ion-list.surgeon_list{
 ion-item.search_empty_item{
   --color: var(--small-text-color);
   --ion-item-background: var(--card-bg-color);
+}
+
+ion-toast.action_toast{
+  --background: var(--toast-bg-color, #7DCFF2);
+  --color: var(--small-text-color, black);
 }
 
 // make the overall time picker smaller

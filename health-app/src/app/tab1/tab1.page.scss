@@ -7,6 +7,7 @@
   --small-text-color: black;
   --button-bg-color:  #B082A1; // or #B8516D;
   --dropdown-bg-color: #C7B3A9;
+  --toast-bg-color: #7DCFF2;
 }
 
 
@@ -40,6 +41,11 @@ ion-button.home_button{
     --background: var(--button-bg-color);
     --color: var(--small-text-color);
     margin-left: 2%;
+}
+
+ion-toast.action_toast{
+  --background: var(--toast-bg-color, #7DCFF2);
+  --color: var(--small-text-color, black);
 }
 
 // make the overall time picker smaller
@@ -82,6 +88,11 @@ ion-button.home_button{
     --background: var(--card-bg-color);
     color: var(--small-text-color);
     margin-left: 2%;
+}
+
+#clear_data_button{
+  margin-left: 3%;
+  margin-bottom: 3%;
 }
 
 

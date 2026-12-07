@@ -1,6 +1,6 @@
 import { Component, ViewChild } from '@angular/core';
 import { IonHeader, IonTitle, IonContent, IonCard, IonCardContent, IonCardHeader, IonCardTitle,
-        IonDatetime, IonButton, IonSelect, IonSelectOption
+        IonDatetime, IonButton, IonSelect, IonSelectOption, IonToast
 } from '@ionic/angular';
 
 import { CalendarViewComponent } from '../calendar-view/calendar-view.component';
@@ -11,13 +11,23 @@ import { Calendar } from '../services/calendar';
   templateUrl: 'tab1.page.html',
   styleUrls: ['tab1.page.scss'],
   imports: [IonHeader, IonTitle, IonContent, IonCard, IonCardContent, IonCardHeader, IonCardTitle, IonDatetime, 
-    CalendarViewComponent, IonButton, IonSelect, IonSelectOption],
+    CalendarViewComponent, IonButton, IonSelect, IonSelectOption, IonToast],
 })
 export class Tab1Page {
   constructor(private calendar:Calendar) {
     this.calendar = calendar;
   }
   selectedSymptom = 'All';
+
+  public toastButtons = [
+    {
+      text: 'Cancel',
+      role: 'cancel',
+      handler: () => {
+        this.cancelClearData();
+      },
+    }
+  ];
 
   @ViewChild(CalendarViewComponent)
   calendarView?: CalendarViewComponent;
@@ -38,5 +48,10 @@ export class Tab1Page {
   async clearAllData(){
     await this.calendar.clearData();
     this.calendarView?.refreshEvents();
+  }
+
+  // for the cancel toast
+  public cancelClearData(){
+
   }
 }

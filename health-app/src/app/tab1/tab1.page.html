@@ -36,4 +36,12 @@
   </ion-card>
 
   <ion-button class="home_button" id="clear_data_button" (click)="clearAllData()">Clear All Data</ion-button>
+  <ion-toast
+  trigger="clear_data_button"
+  position="top"
+  class="action_toast"
+  message="Cleared!"
+  [duration]="5000"
+  [buttons]="toastButtons"
+></ion-toast>
 </ion-content>
