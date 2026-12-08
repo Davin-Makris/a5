@@ -2,7 +2,7 @@ import { ChangeDetectorRef, Component, OnInit, Input, HostListener } from '@angu
 import { IonHeader, IonTitle, IonContent, IonCard, IonCardContent, IonCardHeader, IonCardTitle, 
   IonButton, IonButtons, IonToolbar, IonRow, IonCol} from '@ionic/angular';
 import { Calendar, type CalendarData } from '../services/calendar';
-
+import { DatePipe } from '@angular/common';
 
 // High Level Flow:
 // Create a date for all days surrounding the month (6 weeks * 7 days = 42 days)
@@ -20,7 +20,8 @@ export interface CalendarBase {
   templateUrl: './calendar-view.component.html',
   styleUrls: ['./calendar-view.component.scss'],
   imports: [IonHeader, IonTitle, IonContent, IonCard, IonCardContent, IonCardHeader, IonCardTitle, 
-    IonButton, IonButtons, IonToolbar, IonCardHeader, IonCardContent, IonCardTitle, IonRow, IonCol],
+    IonButton, IonButtons, IonToolbar, IonCardHeader, IonCardContent, IonCardTitle, IonRow, IonCol,
+    DatePipe],
 })
 export class CalendarViewComponent implements OnInit{
     weekdays: string[] = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];

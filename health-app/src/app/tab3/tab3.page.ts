@@ -26,7 +26,7 @@ export class Tab3Page {
     }
   ];
 
-  async LogSymptom(category: string, severity: number, toast: IonToast): Promise<void> {
+  async LogSymptom(category: string, severity: number, toast: IonToast, modal?: IonModal): Promise<void> {
     if (!category || !this.symptomDate || !severity || severity < 1 || severity > 10) {
       //error handling here
       return;
@@ -34,6 +34,7 @@ export class Tab3Page {
     let date = new Date(this.symptomDate);
 
     await this.calendar.addSymptom(date, category, severity);
+    await modal?.dismiss();
     await toast.present();
     console.log("Logged Symptom " + category + " with severity " + severity + " on date " + date.getDate());
   }

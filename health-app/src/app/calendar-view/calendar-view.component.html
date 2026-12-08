@@ -40,7 +40,7 @@
                     @for (event of eventsForDay(day); track $index){
                       <div> <!-- Here is where we render the events -->
                       @if (event.type === 'Appointment') {
-                        Appointment: {{ event.doctor }} <!--Appointment event -->
+                        Appointment: {{ event.doctor }} @ {{ event.date | date:'h:mm a' }} <!--Appointment event -->
                       } @else {
                         {{ event.category }}: {{ event.severity }}/10 <!--Symptom Event -->
                       }

@@ -78,7 +78,7 @@ export class Tab2Page implements OnInit {
     this.filteredDoctors = this.allDoctors.filter((doctor) => doctor.state === this.selectedState);
   }
 
-  async makeAppointment(doctorName: string, toast: IonToast): Promise<void> {
+  async makeAppointment(doctorName: string, toast: IonToast, modal?: IonModal): Promise<void> {
     const name = doctorName.trim();
     const date = new Date(this.appointmentDate);
 
@@ -88,6 +88,7 @@ export class Tab2Page implements OnInit {
     }
 
     await this.calendar.addAppointment(date, name);
+    await modal?.dismiss();
     await toast.present();
     console.log("Saved Appointment with " + doctorName + " at " + date.toString())
   }
