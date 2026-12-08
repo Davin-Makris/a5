@@ -106,6 +106,8 @@ We have 3 pages:
    2. A dynamically generated calendar that can be scrolled month to month.
    3. A calendar filter that hides all but a single specified kind of logged data (such as only appointments or only a certain symptom), accessible through dropdown menu.
    4. Text input boxes with save buttons for users to log appointments with preset or custom doctors, as well as symptoms in a few common categories or custom ones.
+   5. Toasts that give updates to the user letting them see if their data was successfully saved, as well as letting them undo any actions they want to cancel
+   6. Modals (specifically for date and time) allow the user to enter in extra information without clogging the whole UI design
 
 
 
@@ -113,7 +115,7 @@ We have 3 pages:
 
 11. What advanced feature did your app implement? In **about a paragraph**, describe the feature, making sure to justify how it meaningfully impacts the user experience.
 
-We utilized indexedDB to store stringified json data to the user's local device. By storing this data locally, the user's appointments and symptoms will last far beyond a single web access. This allows the user to reliably make an appointment months in advance and still have the info stored for when the time is relevant. For appointment data, we save the doctor's name and appointment datetime, and for symptom data we save the category (pain, fatigue, etc), severity, and datetime. This data is extremely valueble when trying to seek an endometriosis diagnosis, since having proof of recurring chronic symptoms over a long period of time is a major indicator.  
+We utilized indexedDB to store stringified json data to the user's local device. By storing this data locally, the user's appointments and symptoms will last far beyond a single web access. This allows the user to reliably make an appointment months in advance and still have the info stored for when the time is relevant. For appointment data, we save the doctor's name and appointment datetime, and for symptom data we save the category (pain, fatigue, etc), severity, and datetime. This data is extremely valuable when trying to seek an endometriosis diagnosis, since having proof of recurring chronic symptoms over a long period of time is a major indicator.  
 
 
 
