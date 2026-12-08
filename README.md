@@ -97,17 +97,17 @@ In a couple of sentences each, describe your app's ...
 1. pages.
 We have 3 pages:
 
-   1. A symptoms page where users can log what symptoms they are experiencing and when they experienced them.
-   2. A doctors page where users can log appointments they have with doctors, as well as view a list of real reputable endometriosis surgeons in the US. 
-   3. A calendar where users can view the logs submitted by the other 2 pages.
+   1. A symptoms (1:25) page where users can log what symptoms they are experiencing and when they experienced them.
+   2. A doctors (2:48) page where users can log appointments they have with doctors, as well as view a list of real reputable endometriosis surgeons in the US. 
+   3. A calendar (0:44) where users can view the logs submitted by the other 2 pages.
 2. interactive feature(s).
 
    1. A state filter for the Doctors in the doctor page, accessible through dropdown menu.
-   2. A dynamically generated calendar that can be scrolled month to month.
-   3. A calendar filter that hides all but a single specified kind of logged data (such as only appointments or only a certain symptom), accessible through dropdown menu.
+   2. A dynamically generated calendar (1:11) that can be scrolled month to month.
+   3. A calendar filter (0:58) that hides all but a single specified kind of logged data (such as only appointments or only a certain symptom), accessible through dropdown menu.It automatically populates with any custom symptoms as well.
    4. Text input boxes with save buttons for users to log appointments with preset or custom doctors, as well as symptoms in a few common categories or custom ones.
    5. Toasts that give updates to the user letting them see if their data was successfully saved, as well as letting them undo any actions they want to cancel
-   6. Modals (specifically for date and time) allow the user to enter in extra information without clogging the whole UI design
+   6. Modals (1:34) (specifically for date and time) allow the user to enter in extra information without clogging the whole UI design
 
 
 
